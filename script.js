@@ -94,11 +94,42 @@ function cleanQuery(s){
   return s.replace(/(google|youtube|pe|par|search|karo|kar|chalao|chala|bajao|play|do|please|bhai)/gi,' ').replace(/\s+/g,' ').trim();
 }
 
+
+/* Hindi voice recognition often returns Devanagari — map it to the
+   Roman Hinglish keywords the commands below understand. */
+const DEVANAGARI_MAP = [
+  ['पोर्टफोलियो','portfolio'],['रक्षाकैम','rakshacam'],['सीसीटीवी','cctv'],
+  ['क्लिपफोर्ज','clipforge'],['वायरलकट','viralcut'],['सिडस्टोर','sidstore'],
+  ['एक्सपेंस','expense'],['हैबिट','habit'],['रिज्यूमे','resume'],
+  ['इनवॉइस','invoice'],['क्विज़','quiz'],['क्विज','quiz'],['स्टॉक','stock'],
+  ['ईएमआई','emi'],['मूवी','movie'],['रेसिपी','recipe'],['पोमोडोरो','pomodoro'],
+  ['प्रॉम्प्ट','prompt'],['गिटहब','github'],['इंस्टाग्राम','instagram'],
+  ['जीमेल','gmail'],['व्हाट्सएप','whatsapp'],['यूट्यूब','youtube'],['गूगल','google'],
+  ['स्पीडू','speedu'],['वेबसाइट','website'],['वेबसाईट','website'],
+  ['खोलो','kholo'],['खोल','kholo'],['दिखाओ','dikhao'],['चलाओ','chalao'],['चला','chala'],
+  ['बजाओ','bajao'],['गाना','gaana'],['सर्च','search'],['खोजो','search'],
+  ['नोट','note'],['लिखो','likho'],['बनाओ','banao'],['करो','karo'],['कर','kar'],
+  ['याद दिलाओ','yaad dilao'],['रिमाइंडर','reminder'],
+  ['मिनट','minute'],['सेकंड','second'],['घंटे','ghante'],['घंटा','ghante'],
+  ['जोक','joke'],['मजाक','mazak'],['हंसाओ','hasao'],['सुनाओ','sunao'],
+  ['समय','samay'],['बजे','baje'],['तारीख','tarikh'],['आज','aaj'],['दिन','din'],
+  ['हिसाब','hisaab'],['गुणा','guna'],['जोड़','jod'],['घटा','ghata'],['भाग','bhaag'],
+  ['मेरी','meri'],['मेरा','mera'],['सारी','saari'],['सब','sab'],
+  ['नमस्ते','namaste'],['कौन','kaun'],['तुम','tum'],['धन्यवाद','dhanyavad'],
+  ['शुक्रिया','shukriya'],['मस्त','mast'],['बढ़िया','badhiya'],['भाई','bhai'],
+  ['को','ko'],['पे','pe'],['पर','par'],['में','mein'],['प्रेरणा','motivation'],['हिम्मत','himmat'],['थक गया','thak gaya']
+];
+function normalizeSpeech(s){
+  let out = s.replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d));
+  for(const [hi, roman] of DEVANAGARI_MAP) out = out.split(hi).join(' '+roman+' ');
+  return out.replace(/\s+/g,' ').trim();
+}
+
 function handle(raw){
   const text=raw.trim(); if(!text) return;
   addMsg(text,'me');
   $('heard').textContent='“'+text+'”';
-  const t=text.toLowerCase();
+  const t=normalizeSpeech(text.toLowerCase());
 
   if(/(whatsapp).*(speedu|asli|real)|speedu ko whatsapp/.test(t)){
     reply('Asli Speedu WhatsApp pe hai bhai ⚡ WhatsApp khol raha hu, waha voice note bhej dena, main sab kaam kar dunga.');
