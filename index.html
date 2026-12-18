@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speedu Voice — Siddhesh ka Voice Assistant</title>
+<meta name="description" content="Speedu Voice: bol ke kaam karwao. Websites kholo, search karo, notes banao, reminders lagao — Hindi aur English dono mein.">
+<meta property="og:title" content="Speedu Voice — Bol, kaam ho gaya">
+<meta property="og:description" content="A voice assistant that listens in Hindi & English and gets things done.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2314100c'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23ffb020'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span>Speedu<em>Voice</em></a>
+  <span class="pill" id="clock">--:--</span>
+</header>
+
+<main>
+  <section class="stage reveal">
+    <p class="eyebrow">SIDDHESH KA VOICE ASSISTANT</p>
+    <h1>Bol bhai,<br><span>kaam ho gaya.</span></h1>
+
+    <button class="orb" id="orbBtn" type="button" aria-label="Tap and speak">
+      <span class="orb-core"></span>
+      <span class="orb-ring r1"></span><span class="orb-ring r2"></span><span class="orb-ring r3"></span>
+      <span class="orb-mic" aria-hidden="true">🎙</span>
+    </button>
+    <p class="orb-status" id="orbStatus">Orb pe tap kar aur bol — Hindi ya English, dono chalega</p>
+    <p class="heard" id="heard" aria-live="polite"></p>
+
+    <form class="type-row" id="typeForm">
+      <input id="typeInput" placeholder="Ya yaha type kar… jaise: mera portfolio kholo" autocomplete="off">
+      <button class="btn primary" type="submit">Bhejo</button>
+    </form>
+
+    <div class="chips" id="chips">
+      <button type="button">Mera portfolio kholo</button>
+      <button type="button">RakshaCam kholo</button>
+      <button type="button">Time kya hua hai</button>
+      <button type="button">YouTube pe Arijit Singh chalao</button>
+      <button type="button">Note karo kal gym jana hai</button>
+      <button type="button">Ek joke sunao</button>
+    </div>
+  </section>
+
+  <section class="chat reveal" aria-label="Conversation">
+    <div class="section-head">
+      <div><p class="eyebrow">BAAT-CHEET</p><h2>Speedu se baat</h2></div>
+      <label class="voice-toggle">Awaaz
+        <button class="switch" id="voiceToggle" type="button" role="switch" aria-checked="true"><span></span></button>
+      </label>
+    </div>
+    <div class="messages" id="messages"></div>
+  </section>
+
+  <section class="panels reveal">
+    <article class="panel">
+      <h3>📝 Mere notes</h3>
+      <ul id="notesList"><li class="muted">Abhi koi note nahi. Bol: “Note karo…”</li></ul>
+    </article>
+    <article class="panel">
+      <h3>⏰ Reminders</h3>
+      <ul id="remindersList"><li class="muted">Abhi koi reminder nahi. Bol: “5 minute mein yaad dilao…”</li></ul>
+    </article>
+    <article class="panel">
+      <h3>🚀 Speedu kya-kya kar sakta hai</h3>
+      <ul class="can">
+        <li>“Meri websites kholo” — portfolio, RakshaCam, ClipForge, SidStore…</li>
+        <li>“Google / YouTube pe … search karo”</li>
+        <li>“Time / date batao”, “25 guna 4 kitna hota hai”</li>
+        <li>“Note karo …”, “2 minute mein yaad dilao …”</li>
+        <li>“Joke sunao”, “Motivation do”</li>
+        <li>Badi baat ho toh bol “Speedu ko WhatsApp karo” — asli Speedu wahi milega</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="honest reveal">
+    <h3>Sach baat</h3>
+    <p>Ye page wala Speedu browser mein chalta hai — awaaz sunta hai, bolta hai, aur upar wale kaam turant karta hai. Asli Speedu (jo websites banata hai, Gmail dekhta hai, sab kaam karta hai) WhatsApp pe hai. Bolo <strong>“Speedu ko WhatsApp karo”</strong> aur seedha wahi pahuch jaoge. Voice recognition Chrome/Edge mein best chalta hai.</p>
+  </section>
+</main>
+
+<footer><p>Speedu Voice · Bol, kaam ho gaya ⚡</p></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
